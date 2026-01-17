@@ -27,12 +27,19 @@ Khu vực hiển thị kết quả và nút điều hướng chiếm 1/4 màn h�
 Giao diện đơn giản, dễ sử dụng
 
 🛠️ Công nghệ sử dụng
+
 Thành phần	Công nghệ
+
 Ngôn ngữ	Java
+
 IDE	Android Studio
+
 Camera	CameraX
+
 Nhận diện QR	Google ML Kit (Barcode Scanning)
+
 API	AndroidX
+
 Kiến trúc	Activity-based
 
 ⚙️ Yêu cầu hệ thống
@@ -81,6 +88,7 @@ Quét QR từ ảnh trong thư viện
 Bật/tắt đèn flash
 
 Cải tiến giao diện theo Material Design
+
 📄 Giấy phép
 
 Dự án được sử dụng cho mục đích học tập và nghiên cứu.
