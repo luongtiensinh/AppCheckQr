@@ -25,7 +25,7 @@
             android:id="@+id/txtResult"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Nội dung QR sẽ hiển thị ở đây"
+            android:text="Nội dung QR sẽ hiển thị ở đây:"
             android:textSize="16sp"
             android:padding="8dp" />
 
@@ -33,7 +33,7 @@
             android:id="@+id/btnOpen"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Chuyển hướng"
+            android:text="Chuyển hướng tới nội dung"
             android:enabled="false"/>
     </LinearLayout>
 

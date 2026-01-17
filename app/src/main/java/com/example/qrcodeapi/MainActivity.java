@@ -42,7 +42,6 @@ public class MainActivity extends AppCompatActivity {
     private Button btnOpen;
     private String qrContent = "";
 
-    // Tối ưu 1: Khai báo scanner và executor dùng chung
     private BarcodeScanner scanner;
     private ExecutorService cameraExecutor;
 
@@ -100,7 +99,6 @@ public class MainActivity extends AppCompatActivity {
                                 .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                                 .build();
 
-                // Tối ưu 2: Sử dụng executor đã khai báo
                 imageAnalysis.setAnalyzer(cameraExecutor, this::scanQRCode);
 
                 CameraSelector cameraSelector =
@@ -117,34 +115,6 @@ public class MainActivity extends AppCompatActivity {
             }
         }, ContextCompat.getMainExecutor(this));
     }
-
-//    @androidx.camera.core.ExperimentalGetImage
-//    private void scanQRCode(ImageProxy imageProxy) {
-//        if (imageProxy.getImage() == null) {
-//            imageProxy.close();
-//            return;
-//        }
-//
-//        InputImage image = InputImage.fromMediaImage(
-//                imageProxy.getImage(),
-//                imageProxy.getImageInfo().getRotationDegrees()
-//        );
-//
-//        // Tối ưu 3: Sử dụng scanner đã khởi tạo ở onCreate
-//        scanner.process(image)
-//                .addOnSuccessListener(barcodes -> {
-//                    for (Barcode barcode : barcodes) {
-//                        qrContent = barcode.getRawValue();
-//
-//                        // Tối ưu 4: Đảm bảo cập nhật UI trên Main Thread
-//                        runOnUiThread(() -> {
-//                            txtResult.setText(qrContent);
-//                            btnOpen.setEnabled(true);
-//                        });
-//                    }
-//                })
-//                .addOnCompleteListener(task -> imageProxy.close());
-//    }
 @OptIn(markerClass = ExperimentalGetImage.class)
 private void scanQRCode(ImageProxy imageProxy) {
     if (imageProxy.getImage() == null) {
