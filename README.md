@@ -54,7 +54,7 @@ Quyền truy cập Camera
 
 Clone project:
 
-git clone https://github.com/your-username/qrcode-scanner-app.git
+https://github.com/luongtiensinh/AppCheckQr.git
 
 
 Mở project bằng Android Studio
